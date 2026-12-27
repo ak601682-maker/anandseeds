@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M/S ANAND SEEDS - Tally Style ERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; color: #000000; }
+        :root {
+            --royal: #1E40AF;
+            --royal-dark: #1E3A8A;
+            --royal-light: #EFF6FF;
+        }
+        .text-royal { color: var(--royal); }
+        .bg-royal { background-color: var(--royal); }
+        .border-royal { border-color: var(--royal); }
+        .bg-royal-light { background-color: var(--royal-light); }
+
+        .erp-input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px dotted #475569;
+            outline: none;
+            width: 100%;
+            padding: 3px 4px;
+            font-size: 0.85rem;
+            color: #000000;
+            font-weight: 500;
+        }
+        .erp-input:focus { background-color: #fffbeb; border-bottom: 1.5px solid var(--royal); }
+
+        /* Clean Separated Table Cells */
+        .erp-grid-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+        .erp-grid-table th,
+        .erp-grid-table td {
+            border-right: 1px solid #93c5fd;
+        }
+        .erp-grid-table th:last-child,
+        .erp-grid-table td:last-child {
+            border-right: none;
+        }
+        .erp-grid-table th {
+            border-right-color: rgba(255, 255, 255, 0.35);
+        }
+        .pur-grid-table th,
+        .pur-grid-table td {
+            border-right: 1px solid #cbd5e1;
+        }
+        .pur-grid-table th:last-child,
+        .pur-grid-table td:last-child {
+            border-right: none;
+        }
+
+        .table-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            width: 100%;
+            padding: 6px 6px;
+            font-size: 0.82rem;
+            color: #000000;
+            font-weight: 500;
+        }
+        .table-input:focus { background-color: #fffbeb; box-shadow: inset 0 0 0 1.5px var(--royal); }
+
+        .a4-sheet {
+            background: #ffffff;
+            width: 100%;
+            max-width: 210mm;
+            margin: 0 auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid #cbd5e1;
+            color: #000000;
+        }
+
+        .tab-btn {
+            padding: 8px 14px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border-radius: 8px;
+            transition: all 0.15s;
+            white-space: nowrap;
+        }
+        .tab-active { background: var(--royal); color: #fff; box-shadow: 0 2px 6px rgba(30,64,175,0.3); }
+        .tab-inactive { background: #e2e8f0; color: #000000; }
+        .tab-inactive:hover { background: #cbd5e1; }
+
+        /* Full-Page A4 Print — Computer & Mobile dono par 1 page me fit */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 6mm;
+            }
+
+            html, body {
+                width: 100% !important;
+                height: auto !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+                font-size: 11px !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            /* Sirf wahi tab print hoga jo abhi khula hai */
+            .tab-section.hidden {
+                display: none !important;
+            }
+
+            .tab-section:not(.hidden),
+            #appContainer {
+                display: block !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            /* Fixed 210mm hata kar 100% width — apne aap poora A4 bhar dega */
+            .a4-sheet {
+                width: 100% !important;
+                max-width: 100% !important;
+                min-height: 270mm !important;
+                margin: 0 !important;
+                padding: 8mm !important;
+                box-shadow: none !important;
+                border: 1px solid #1E40AF !important;
+                border-radius: 0 !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+                box-sizing: border-box !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            /* Mobile horizontal scroll hatakar poora table full width me */
+            .overflow-x-auto {
+                overflow: visible !important;
+            }
+
+            .erp-grid-table,
+            .pur-grid-table {
+                width: 100% !important;
+                min-width: 100% !important;
+                table-layout: fixed !important;
+            }
+
+            .erp-grid-table th,
+            .erp-grid-table td,
+            .pur-grid-table th,
+            .pur-grid-table td {
+                border-right: 1px solid #1E40AF !important;
+                padding: 6px 5px !important;
+                word-wrap: break-word !important;
+                white-space: normal !important;
+            }
+
+            .erp-grid-table th:last-child,
+            .erp-grid-table td:last-child {
+                border-right: none !important;
+            }
+
+            input::placeholder,
+            textarea::placeholder {
+                color: transparent !important;
+            }
+
+            .erp-input,
+            .table-input,
+            select {
+                border-bottom-color: transparent !important;
+                color: #000000 !important;
+                background: transparent !important;
+                -webkit-appearance: none;
+                appearance: none;
+            }
+        }
+    </style>
+</head>
+<body class="py-3 px-2 sm:px-4 text-black">
+
+    <!-- Toast -->
+    <div id="toast" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-black text-white px-4 py-2.5 rounded-lg shadow-xl text-xs font-semibold flex items-center gap-2">
+            <span id="toastMsg">Saved!</span>
+        </div>
+    </div>
+
+    <!-- SIGNATURE MODAL (Draw or Upload) -->
+    <div id="signatureModal" class="no-print fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-md w-full p-5 border-t-4 border-royal">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-base font-extrabold text-black">Authorized Signature</h3>
+                <button onclick="closeSigModal()" class="text-black hover:text-red-600 text-2xl font-bold leading-none">&times;</button>
+            </div>
+            <div class="flex border-b border-slate-300 mb-3 text-xs font-bold">
+                <button id="sigTabDraw" onclick="setSigTab('draw')" class="flex-1 py-2 border-b-2 border-royal text-royal">Draw Signature</button>
+                <button id="sigTabUpload" onclick="setSigTab('upload')" class="flex-1 py-2 border-b-2 border-transparent text-slate-600">Upload Image</button>
+            </div>
+            <div id="sigDrawPanel">
+                <div class="border-2 border-dashed border-slate-400 rounded-lg bg-white overflow-hidden mb-2 touch-none">
+                    <canvas id="sigCanvas" class="w-full h-40 block cursor-crosshair bg-white"></canvas>
+                </div>
+                <div class="flex justify-between items-center text-xs mb-3">
+                    <span class="text-slate-600">Mouse ya ungli se sign karein</span>
+                    <button onclick="clearSigCanvas()" class="px-2.5 py-1 rounded bg-red-50 text-red-700 font-bold border border-red-200">Clear</button>
+                </div>
+            </div>
+            <div id="sigUploadPanel" class="hidden mb-3">
+                <div class="border-2 border-dashed border-slate-400 rounded-lg p-5 text-center bg-slate-50">
+                    <input type="file" id="sigFileInput" accept="image/*" class="hidden" onchange="handleSigFile(event)">
+                    <button onclick="document.getElementById('sigFileInput').click()" class="px-4 py-2 bg-white border border-slate-400 rounded-lg text-xs font-bold text-black hover:bg-slate-100">Choose PNG / JPG</button>
+                    <img id="sigUploadPreview" src="" class="max-h-24 mx-auto mt-3 hidden border rounded bg-white p-1">
+                </div>
+            </div>
+            <div class="flex justify-between items-center pt-2 border-t border-slate-200">
+                <button onclick="removeSignature()" class="px-3 py-1.5 rounded-lg text-xs font-bold text-red-700 bg-red-50 border border-red-200">Remove</button>
+                <div class="flex gap-2">
+                    <button onclick="closeSigModal()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 text-black">Cancel</button>
+                    <button onclick="applySignature()" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-royal text-white hover:bg-blue-900">Save Signature</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUTHORIZED LOGIN ONLY SCREEN -->
+    <div id="authScreen" class="min-h-[90vh] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-300 max-w-sm w-full overflow-hidden">
+            <div class="bg-royal p-5 text-center text-white">
+                <h1 class="text-xl font-extrabold tracking-wide">M/S ANAND SEEDS</h1>
+                <p class="text-[11px] text-blue-100 mt-1">Tally Style ERP &bull; Cloud Sync</p>
+            </div>
+            <div class="p-6">
+                <h2 class="text-sm font-extrabold text-royal text-center mb-4 uppercase tracking-wide">Authorized Employee Login</h2>
+                <div class="space-y-3 text-xs">
+                    <div>
+                        <label class="block font-bold text-black mb-1">Email ID</label>
+                        <input id="auth-email" type="email" class="w-full border border-slate-400 text-black rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-700" placeholder="anandseeds2009@gmail.com">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-black mb-1">Password</label>
+                        <input id="auth-password" type="password" class="w-full border border-slate-400 text-black rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-700" placeholder="Enter your password">
+                    </div>
+                    <p id="authError" class="text-red-700 text-[11px] font-bold hidden"></p>
+                    <button id="authSubmitBtn" onclick="submitAuth()" class="w-full bg-royal hover:bg-blue-900 text-white font-bold py-2.5 rounded-lg transition mt-2">
+                        Login to ERP
+                    </button>
+                </div>
+                <p class="text-[10px] text-slate-600 text-center mt-4">Naye account ke liye Admin (M/S ANAND SEEDS) se sampark karein.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN ERP APP -->
+    <div id="appContainer" class="hidden">
+
+        <!-- TOP NAVIGATION -->
+        <div class="no-print max-w-[210mm] mx-auto mb-3 bg-white rounded-xl shadow-sm border border-slate-300 p-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-200">
+                <div class="flex items-center gap-2">
+                    <span class="font-extrabold text-royal text-sm tracking-tight">M/S ANAND SEEDS ERP</span>
+                    <span id="syncBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-900 border border-amber-300 flex items-center gap-1.5">
+                        <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+                        <span id="syncText">Connecting...</span>
+                    </span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span id="userEmailLabel" class="text-[11px] text-black font-bold mr-1"></span>
+                    <button onclick="openSigModal()" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-300">Signature</button>
+                    <button onclick="downloadBackup()" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300">Backup (JSON)</button>
+                    <button onclick="document.getElementById('restoreFileInput').click()" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-50 hover:bg-blue-100 text-royal border border-blue-300">Restore</button>
+                    <input type="file" id="restoreFileInput" accept=".json" class="hidden" onchange="restoreBackup(event)">
+                    <button onclick="logoutUser()" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-red-50 hover:bg-red-100 text-red-700 border border-red-300">Logout</button>
+                </div>
+            </div>
+
+            <div class="flex gap-1.5 overflow-x-auto pb-1">
+                <button onclick="switchTab('challan')" id="btn-challan" class="tab-btn tab-active">1. Delivery Challan</button>
+                <button onclick="switchTab('invoice')" id="btn-invoice" class="tab-btn tab-inactive">2. Tax Invoice (Sale)</button>
+                <button onclick="switchTab('purchase')" id="btn-purchase" class="tab-btn tab-inactive">3. Purchase</button>
+                <button onclick="switchTab('stock')" id="btn-stock" class="tab-btn tab-inactive">4. Stock Inventory</button>
+                <button onclick="switchTab('ledger')" id="btn-ledger" class="tab-btn tab-inactive">5. Banking &amp; Ledger</button>
+            </div>
+        </div>
+
+        <datalist id="stockDatalist"></datalist>
+
+        <!-- TAB 1: DELIVERY CHALLAN -->
+        <div id="tab-challan" class="tab-section">
+            <div class="no-print max-w-[210mm] mx-auto mb-2 flex flex-wrap justify-between items-center gap-2">
+                <span class="text-[11px] font-bold text-blue-950 bg-blue-50 px-2.5 py-1 rounded border border-blue-300">
+                    Stock Rule: Challan save karne par stock (-) kam hoga
+                </span>
+                <div class="flex gap-2">
+                    <button onclick="resetChallan()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 hover:bg-slate-300 text-black">+ New</button>
+                    <button onclick="saveChallan()" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white">Save Challan</button>
+                    <button onclick="window.print()" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-royal hover:bg-blue-900 text-white">Print / PDF</button>
+                </div>
+            </div>
+
+            <div class="a4-sheet rounded-sm p-5">
+                <div>
+                    <div class="h-1.5 bg-royal -mx-5 -mt-5 mb-4"></div>
+                    <div class="flex items-center justify-center gap-3 mb-3">
+                        <div class="h-0.5 bg-royal flex-1"></div>
+                        <h1 class="text-xl font-extrabold tracking-widest text-royal uppercase">Delivery Challan</h1>
+                        <div class="h-0.5 bg-royal flex-1"></div>
+                    </div>
+
+                    <div class="grid grid-cols-12 gap-3 mb-3 text-xs">
+                        <div class="col-span-7">
+                            <h2 class="text-lg font-extrabold text-royal">M/S ANAND SEEDS</h2>
+                            <p class="text-[10px] font-bold text-black">Seeds, Pesticides, Fertilizers &amp; Agri Equipment</p>
+                            <p class="text-[10px] font-medium text-black">2nd Floor, Anideep Complex, Opp. Maharaja Hotel, Radium Road, Ranchi</p>
+                            <p class="text-[10px] font-medium text-black">Ph: 9470145060, 9471549923, 7992449156 | anandseeds2009@gmail.com</p>
+                            <p class="font-bold text-royal text-[10px] mt-0.5">GSTIN: 20APIPJ9985L1ZA</p>
+                        </div>
+                        <div class="col-span-5 border-2 border-royal rounded-md p-2 bg-royal-light/40 space-y-1">
+                            <div class="flex items-center"><label class="font-bold text-royal w-24">Challan No:</label><input id="ch-no" class="erp-input font-bold" value="AS-0001"></div>
+                            <div class="flex items-center"><label class="font-bold text-royal w-24">Date:</label><input type="date" id="ch-date" class="erp-input"></div>
+                            <div class="flex items-center"><label class="font-bold text-royal w-24">Vehicle No:</label><input id="ch-vehicle" class="erp-input uppercase" placeholder="JH-01-XX-0000"></div>
+                        </div>
+                    </div>
+
+                    <div class="border-2 border-royal rounded-md p-2 mb-3 grid grid-cols-12 gap-2 text-xs">
+                        <div class="col-span-7 flex items-center"><label class="font-bold text-royal w-28">Customer Name:</label><input id="ch-customer" class="erp-input font-bold" placeholder="Party / Customer Name"></div>
+                        <div class="col-span-5 flex items-center"><label class="font-bold text-royal w-20">Phone:</label><input id="ch-phone" class="erp-input" placeholder="Mobile No."></div>
+                        <div class="col-span-12 flex items-center"><label class="font-bold text-royal w-28">Address:</label><input id="ch-address" class="erp-input" placeholder="Village / City / District"></div>
+                    </div>
+
+                    <div class="border-2 border-royal rounded-md overflow-x-auto mb-3">
+                        <table class="erp-grid-table text-xs min-w-[540px]">
+                            <thead class="bg-royal text-white text-[10px] uppercase tracking-wider">
+                                <tr>
+                                    <th class="py-2 px-1 w-9 text-center">#</th>
+                                    <th class="py-2 px-2.5 text-left">Description (Type to pick stock)</th>
+                                    <th class="py-2 px-1.5 w-16 text-center">Qty</th>
+                                    <th class="py-2 px-2 w-24 text-right">Rate (₹)</th>
+                                    <th class="py-2 px-1.5 w-16 text-center">GST%</th>
+                                    <th class="py-2 px-2 w-28 text-right">Amount (₹)</th>
+                                    <th class="no-print w-8 text-center"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="ch-items" class="divide-y divide-blue-200"></tbody>
+                            <tfoot class="text-xs">
+                                <tr class="border-t-2 border-royal bg-blue-50/60 font-semibold">
+                                    <td colspan="5" class="py-1.5 px-2.5 text-right text-black">Sub Total (Taxable Value) ₹</td>
+                                    <td id="ch-sub" class="py-1.5 px-2 text-right text-black font-bold">0.00</td>
+                                    <td class="no-print"></td>
+                                </tr>
+                                <tr class="border-t border-blue-200 bg-blue-50/30 font-semibold">
+                                    <td colspan="5" class="py-1.5 px-2.5 text-right text-black">CGST ₹</td>
+                                    <td id="ch-cgst" class="py-1.5 px-2 text-right text-black">0.00</td>
+                                    <td class="no-print"></td>
+                                </tr>
+                                <tr class="border-t border-blue-200 bg-blue-50/30 font-semibold">
+                                    <td colspan="5" class="py-1.5 px-2.5 text-right text-black">SGST ₹</td>
+                                    <td id="ch-sgst" class="py-1.5 px-2 text-right text-black">0.00</td>
+                                    <td class="no-print"></td>
+                                </tr>
+                                <tr class="bg-royal text-white font-bold border-t-2 border-royal">
+                                    <td colspan="5" class="py-2 px-2.5 text-right uppercase">Grand Total (Incl. GST) ₹</td>
+                                    <td id="ch-total" class="py-2 px-2 text-right">0.00</td>
+                                    <td class="no-print"></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <button onclick="addDocRow('ch')" class="no-print text-[11px] font-bold text-royal bg-royal-light px-2.5 py-1 rounded border border-blue-300 mb-3">+ Add Row</button>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 text-center text-[10px] font-bold text-royal pt-6 items-end">
+                    <div class="border-t border-royal pt-1">Prepared By</div>
+                    <div class="border-t border-royal pt-1">Received By</div>
+                    <div class="flex flex-col items-center">
+                        <div onclick="openSigModal()" class="h-12 w-36 flex items-end justify-center cursor-pointer hover:bg-blue-50 rounded mb-1" title="Click to add signature">
+                            <img id="sigImg-ch" src="" class="max-h-12 max-w-full object-contain hidden">
+                            <span id="sigPh-ch" class="no-print text-[9px] text-slate-500 border border-dashed border-slate-400 rounded px-2 py-0.5">+ Add Sign</span>
+                        </div>
+                        <div class="border-t border-royal w-full pt-1">For M/S ANAND SEEDS (Auth. Sign)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="no-print max-w-[210mm] mx-auto mt-4 bg-white rounded-xl border border-slate-300 overflow-hidden">
+                <div class="bg-slate-100 px-4 py-2 border-b border-slate-300 font-bold text-xs text-black">Saved Delivery Challans</div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left text-black">
+                        <thead class="bg-slate-200 text-[10px] uppercase text-black font-bold">
+                            <tr><th class="p-2">No.</th><th class="p-2">Date</th><th class="p-2">Customer</th><th class="p-2 text-right">Total (₹)</th><th class="p-2 text-center">Action</th></tr>
+                        </thead>
+                        <tbody id="ch-list" class="divide-y divide-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: TAX INVOICE / SALE -->
+        <div id="tab-invoice" class="tab-section hidden">
+            <div class="no-print max-w-[210mm] mx-auto mb-2 flex flex-wrap justify-between items-center gap-2">
+                <span class="text-[11px] font-bold text-emerald-950 bg-emerald-50 px-2.5 py-1 rounded border border-emerald-300">
+                    Billing Rule: Invoice se stock dubara kam nahi hoga
+                </span>
+                <div class="flex gap-2">
+                    <button onclick="resetInvoice()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 hover:bg-slate-300 text-black">+ New</button>
+                    <button onclick="saveInvoice()" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white">Save Invoice</button>
+                    <button onclick="window.print()" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-royal hover:bg-blue-900 text-white">Print / PDF</button>
+                </div>
+            </div>
+
+            <div class="a4-sheet rounded-sm p-5">
+                <div>
+                    <div class="h-1.5 bg-royal -mx-5 -mt-5 mb-4"></div>
+                    <div class="flex items-center justify-center gap-3 mb-3">
+                        <div class="h-0.5 bg-royal flex-1"></div>
+                        <h1 class="text-xl font-extrabold tracking-widest text-royal uppercase">Tax Invoice</h1>
+                        <div class="h-0.5 bg-royal flex-1"></div>
+                    </div>
+
+                    <div class="grid grid-cols-12 gap-3 mb-3 text-xs">
+                        <div class="col-span-7">
+                            <h2 class="text-lg font-extrabold text-royal">M/S ANAND SEEDS</h2>
+                            <p class="text-[10px] font-bold text-black">Seeds, Pesticides, Fertilizers &amp; Agri Equipment</p>
+                            <p class="text-[10px] font-medium text-black">2nd Floor, Anideep Complex, Opp. Maharaja Hotel, Radium Road, Ranchi</p>
+                            <p class="text-[10px] font-medium text-black">Ph: 9470145060, 9471549923, 7992449156 | anandseeds2009@gmail.com</p>
+                            <p class="font-bold text-royal text-[10px]">GSTIN: 20APIPJ9985L1ZA</p>
+                        </div>
+                        <div class="col-span-5 border-2 border-royal rounded-md p-2 bg-royal-light/40 space-y-1">
+                            <div class="flex items-center"><label class="font-bold text-royal w-24">Invoice No:</label><input id="inv-no" class="erp-input font-bold" value="INV-0001"></div>
+                            <div class="flex items-center"><label class="font-bold text-royal w-24">Date:</label><input type="date" id="inv-date" class="erp-input"></div>
+                            <div class="flex items-center"><label class="font-bold text-royal w-24">Status:</label>
+                                <select id="inv-status" class="erp-input font-bold text-royal">
+                                    <option value="Unpaid">Unpaid</option>
+                                    <option value="Paid">Paid</option>
+                                    <option value="Partial">Partial</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-2 border-royal rounded-md p-2 mb-3 grid grid-cols-12 gap-2 text-xs">
+                        <div class="col-span-6 flex items-center"><label class="font-bold text-royal w-24">Bill To:</label><input id="inv-customer" class="erp-input font-bold" placeholder="Party Name"></div>
+                        <div class="col-span-6 flex items-center"><label class="font-bold text-royal w-24">Party GSTIN:</label><input id="inv-gstin" class="erp-input uppercase" placeholder="20XXXXX0000X1Z5"></div>
+                        <div class="col-span-8 flex items-center"><label class="font-bold text-royal w-24">Address:</label><input id="inv-address" class="erp-input" placeholder="Village / Area, City, District, State"></div>
+                        <div class="col-span-4 flex items-center"><label class="font-bold text-royal w-16">Phone:</label><input id="inv-phone" class="erp-input" placeholder="Mobile No."></div>
+                    </div>
+
+                    <div class="border-2 border-royal rounded-md overflow-x-auto mb-3">
+                        <table class="erp-grid-table text-xs min-w-[540px]">
+                            <thead class="bg-royal text-white text-[10px] uppercase tracking-wider">
+                                <tr>
+                                    <th class="py-2 px-1 w-9 text-center">#</th>
+                                    <th class="py-2 px-2.5 text-left">Description (Type to pick stock)</th>
+                                    <th class="py-2 px-1.5 w-16 text-center">Qty</th>
+                                    <th class="py-2 px-2 w-24 text-right">Rate (₹)</th>
+                                    <th class="py-2 px-1.5 w-16 text-center">GST%</th>
+                                    <th class="py-2 px-2 w-28 text-right">Amount (₹)</th>
+                                    <th class="no-print w-8 text-center"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="inv-items" class="divide-y divide-blue-200"></tbody>
+                            <tfoot class="text-xs">
+                                <tr class="border-t-2 border-royal bg-blue-50/60 font-semibold">
+                                    <td colspan="5" class="py-1.5 px-2.5 text-right text-black">Sub Total (Taxable Value) ₹</td>
+                                    <td id="inv-sub" class="py-1.5 px-2 text-right text-black font-bold">0.00</td>
+                                    <td class="no-print"></td>
+                                </tr>
+                                <tr class="border-t border-blue-200 bg-blue-50/30 font-semibold">
+                                    <td colspan="5" class="py-1.5 px-2.5 text-right text-black">CGST ₹</td>
+                                    <td id="inv-cgst" class="py-1.5 px-2 text-right text-black">0.00</td>
+                                    <td class="no-print"></td>
+                                </tr>
+                                <tr class="border-t border-blue-200 bg-blue-50/30 font-semibold">
+                                    <td colspan="5" class="py-1.5 px-2.5 text-right text-black">SGST ₹</td>
+                                    <td id="inv-sgst" class="py-1.5 px-2 text-right text-black">0.00</td>
+                                    <td class="no-print"></td>
+                                </tr>
+                                <tr class="bg-royal text-white font-bold border-t-2 border-royal">
+                                    <td colspan="5" class="py-2 px-2.5 text-right uppercase">Grand Total (Incl. GST) ₹</td>
+                                    <td id="inv-total" class="py-2 px-2 text-right">0.00</td>
+                                    <td class="no-print"></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <button onclick="addDocRow('inv')" class="no-print text-[11px] font-bold text-royal bg-royal-light px-2.5 py-1 rounded border border-blue-300 mb-3">+ Add Row</button>
+                </div>
+
+                <!-- Bank Account Details & Signature -->
+                <div class="grid grid-cols-12 gap-4 items-end mt-3">
+                    <div class="col-span-7 border-2 border-royal rounded-md p-2.5 bg-royal-light/30 text-[11px]">
+                        <div class="font-extrabold text-royal uppercase text-[10px] mb-1">Bank Account Details (For Payment)</div>
+                        <div class="grid grid-cols-12 gap-x-2 gap-y-1">
+                            <label class="col-span-4 font-bold text-black">Bank Name:</label>
+                            <input id="bank-name" onchange="saveBankDetails()" class="col-span-8 erp-input font-semibold" placeholder="e.g. State Bank of India">
+                            <label class="col-span-4 font-bold text-black">A/C No.:</label>
+                            <input id="bank-ac" onchange="saveBankDetails()" class="col-span-8 erp-input font-bold" placeholder="Account Number">
+                            <label class="col-span-4 font-bold text-black">IFSC Code:</label>
+                            <input id="bank-ifsc" onchange="saveBankDetails()" class="col-span-8 erp-input uppercase font-bold" placeholder="SBIN000XXXX">
+                            <label class="col-span-4 font-bold text-black">Branch:</label>
+                            <input id="bank-branch" onchange="saveBankDetails()" class="col-span-8 erp-input" placeholder="Ranchi Main Branch">
+                        </div>
+                    </div>
+                    <div class="col-span-5 text-center text-[10px] font-bold text-royal flex flex-col items-center">
+                        <div class="mb-1">For M/S ANAND SEEDS</div>
+                        <div onclick="openSigModal()" class="h-14 w-40 flex items-end justify-center cursor-pointer hover:bg-blue-50 rounded mb-1" title="Click to add signature">
+                            <img id="sigImg-inv" src="" class="max-h-14 max-w-full object-contain hidden">
+                            <span id="sigPh-inv" class="no-print text-[10px] text-slate-500 border border-dashed border-slate-400 rounded px-2 py-1">+ Add Signature</span>
+                        </div>
+                        <div class="border-t border-royal w-full pt-1 text-black">Authorized Signatory</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="no-print max-w-[210mm] mx-auto mt-4 bg-white rounded-xl border border-slate-300 overflow-hidden">
+                <div class="bg-slate-100 px-4 py-2 border-b border-slate-300 font-bold text-xs text-black">Saved Tax Invoices</div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left text-black">
+                        <thead class="bg-slate-200 text-[10px] uppercase text-black font-bold">
+                            <tr><th class="p-2">Inv No.</th><th class="p-2">Date</th><th class="p-2">Party &amp; Address</th><th class="p-2">Status</th><th class="p-2 text-right">Total (₹)</th></tr>
+                        </thead>
+                        <tbody id="inv-list" class="divide-y divide-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: PURCHASE -->
+        <div id="tab-purchase" class="tab-section hidden">
+            <div class="no-print max-w-[210mm] mx-auto mb-2 flex flex-wrap justify-between items-center gap-2">
+                <span class="text-[11px] font-bold text-purple-950 bg-purple-50 px-2.5 py-1 rounded border border-purple-300">
+                    Stock Rule: Purchase save karne par stock (+) badh jayega
+                </span>
+                <button onclick="savePurchase()" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white">Save Purchase &amp; Add Stock</button>
+            </div>
+            <div class="max-w-[210mm] mx-auto bg-white rounded-xl shadow-sm border border-slate-300 p-4 mb-4">
+                <h2 class="text-sm font-extrabold text-royal mb-3">New Purchase Entry</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3 text-xs text-black">
+                    <div><label class="font-bold text-black">Purchase No:</label><input id="pur-no" class="w-full border border-slate-400 text-black rounded p-1.5 mt-0.5 font-bold" value="PUR-0001"></div>
+                    <div><label class="font-bold text-black">Date:</label><input type="date" id="pur-date" class="w-full border border-slate-400 text-black rounded p-1.5 mt-0.5 font-medium"></div>
+                    <div><label class="font-bold text-black">Supplier Name:</label><input id="pur-supplier" class="w-full border border-slate-400 text-black rounded p-1.5 mt-0.5 font-semibold" placeholder="Company / Wholesaler"></div>
+                    <div><label class="font-bold text-black">Supplier Address:</label><input id="pur-address" class="w-full border border-slate-400 text-black rounded p-1.5 mt-0.5" placeholder="Village / Area, City, State"></div>
+                    <div><label class="font-bold text-black">Supplier Phone:</label><input id="pur-phone" class="w-full border border-slate-400 text-black rounded p-1.5 mt-0.5" placeholder="Mobile No."></div>
+                    <div>
+                        <label class="font-bold text-black">GST Type:</label>
+                        <select id="pur-gst-type" onchange="calcDoc('pur')" class="w-full border border-slate-400 text-black rounded p-1.5 mt-0.5 font-bold bg-blue-50/40">
+                            <option value="cgst_sgst">CGST + SGST (Local)</option>
+                            <option value="igst">IGST (Inter-State)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="border border-slate-400 rounded-lg overflow-x-auto mb-2">
+                    <table class="erp-grid-table pur-grid-table text-xs text-black min-w-[540px]">
+                        <thead class="bg-slate-200 text-[10px] uppercase font-bold text-black tracking-wider">
+                            <tr>
+                                <th class="py-2 px-1 w-9 text-center">#</th>
+                                <th class="py-2 px-2.5 text-left">Description (Type to pick stock)</th>
+                                <th class="py-2 px-1.5 w-16 text-center">Qty</th>
+                                <th class="py-2 px-2 w-24 text-right">Rate (₹)</th>
+                                <th class="py-2 px-1.5 w-16 text-center">GST%</th>
+                                <th class="py-2 px-2 w-28 text-right">Amount (₹)</th>
+                                <th class="w-8 text-center"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="pur-items" class="divide-y divide-slate-300"></tbody>
+                        <tfoot class="text-xs">
+                            <tr class="border-t-2 border-slate-400 bg-slate-50 font-semibold">
+                                <td colspan="5" class="py-1.5 px-2.5 text-right text-black">Sub Total (Taxable Value) ₹</td>
+                                <td id="pur-sub" class="py-1.5 px-2 text-right text-black font-bold">0.00</td>
+                                <td></td>
+                            </tr>
+                            <tr id="pur-row-cgst" class="border-t border-slate-200 bg-slate-50 font-semibold">
+                                <td colspan="5" class="py-1.5 px-2.5 text-right text-black">CGST ₹</td>
+                                <td id="pur-cgst" class="py-1.5 px-2 text-right text-black">0.00</td>
+                                <td></td>
+                            </tr>
+                            <tr id="pur-row-sgst" class="border-t border-slate-200 bg-slate-50 font-semibold">
+                                <td colspan="5" class="py-1.5 px-2.5 text-right text-black">SGST ₹</td>
+                                <td id="pur-sgst" class="py-1.5 px-2 text-right text-black">0.00</td>
+                                <td></td>
+                            </tr>
+                            <tr id="pur-row-igst" class="border-t border-slate-200 bg-slate-50 font-semibold hidden">
+                                <td colspan="5" class="py-1.5 px-2.5 text-right text-black">IGST ₹</td>
+                                <td id="pur-igst" class="py-1.5 px-2 text-right text-black">0.00</td>
+                                <td></td>
+                            </tr>
+                            <tr class="bg-royal text-white font-bold">
+                                <td colspan="5" class="py-2 px-2.5 text-right uppercase">Total Purchase (Incl. GST) ₹</td>
+                                <td id="pur-total" class="py-2 px-2 text-right">0.00</td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <button onclick="addDocRow('pur')" class="text-[11px] font-bold text-royal bg-royal-light px-2.5 py-1 rounded border border-blue-300">+ Add Item Row</button>
+            </div>
+            <div class="max-w-[210mm] mx-auto bg-white rounded-xl border border-slate-300 overflow-hidden">
+                <div class="bg-slate-100 px-4 py-2 border-b border-slate-300 font-bold text-xs text-black">Purchase Register</div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left text-black">
+                        <thead class="bg-slate-200 text-[10px] uppercase text-black font-bold">
+                            <tr><th class="p-2">Pur No.</th><th class="p-2">Date</th><th class="p-2">Supplier &amp; Address</th><th class="p-2">Tax</th><th class="p-2 text-right">Total (₹)</th></tr>
+                        </thead>
+                        <tbody id="pur-list" class="divide-y divide-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: STOCK INVENTORY -->
+        <div id="tab-stock" class="tab-section hidden">
+            <div class="max-w-[210mm] mx-auto bg-white rounded-xl shadow-sm border border-slate-300 p-4 mb-4">
+                <h2 class="text-sm font-extrabold text-royal mb-3">Add / Update Stock Item</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-xs text-black">
+                    <input id="st-name" class="col-span-2 border border-slate-400 text-black rounded p-2 font-medium" placeholder="Item Name">
+                    <input id="st-hsn" class="border border-slate-400 text-black rounded p-2" placeholder="HSN Code">
+                    <input type="number" id="st-qty" class="border border-slate-400 text-black rounded p-2" placeholder="Opening Qty">
+                    <input type="number" id="st-rate" class="border border-slate-400 text-black rounded p-2" placeholder="Sale Rate (₹)">
+                    <button onclick="addStockItem()" class="bg-royal hover:bg-blue-900 text-white font-bold rounded p-2">+ Save Item</button>
+                </div>
+            </div>
+            <div class="max-w-[210mm] mx-auto bg-white rounded-xl shadow-sm border border-slate-300 overflow-hidden">
+                <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-300 flex justify-between items-center">
+                    <span class="font-bold text-xs text-black">Live Stock Summary</span>
+                    <input id="st-search" oninput="renderAll()" placeholder="Search item..." class="text-xs border border-slate-400 text-black rounded px-2.5 py-1">
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left text-black">
+                        <thead class="bg-slate-200 text-[10px] uppercase text-black font-bold">
+                            <tr><th class="p-2.5">Item Name</th><th class="p-2.5">HSN</th><th class="p-2.5 text-right">Sale Rate (₹)</th><th class="p-2.5 text-center">Current Qty</th><th class="p-2.5 text-center">Status</th><th class="p-2.5 text-center">Action</th></tr>
+                        </thead>
+                        <tbody id="st-list" class="divide-y divide-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: BANKING & LEDGER -->
+        <div id="tab-ledger" class="tab-section hidden">
+            <div class="max-w-[210mm] mx-auto grid grid-cols-3 gap-3 mb-4">
+                <div class="bg-white p-3 rounded-xl border border-slate-300 shadow-sm">
+                    <div class="text-[10px] uppercase font-bold text-black">Total Receipts (IN)</div>
+                    <div id="led-in" class="text-lg font-extrabold text-emerald-700">₹ 0.00</div>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-slate-300 shadow-sm">
+                    <div class="text-[10px] uppercase font-bold text-black">Total Payments (OUT)</div>
+                    <div id="led-out" class="text-lg font-extrabold text-red-700">₹ 0.00</div>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-slate-300 shadow-sm">
+                    <div class="text-[10px] uppercase font-bold text-black">Net Balance (Cash+Bank)</div>
+                    <div id="led-bal" class="text-lg font-extrabold text-royal">₹ 0.00</div>
+                </div>
+            </div>
+            <div class="max-w-[210mm] mx-auto bg-white rounded-xl shadow-sm border border-slate-300 p-4 mb-4">
+                <h2 class="text-sm font-extrabold text-royal mb-3">New Voucher Entry (Receipt / Payment)</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-xs text-black">
+                    <input type="date" id="lg-date" class="border border-slate-400 text-black rounded p-2">
+                    <select id="lg-type" class="border border-slate-400 text-black rounded p-2 font-bold">
+                        <option value="Receipt">Receipt (+ IN)</option>
+                        <option value="Payment">Payment (- OUT)</option>
+                    </select>
+                    <input id="lg-party" class="col-span-2 border border-slate-400 text-black rounded p-2 font-medium" placeholder="Party / Bank / Expense Name">
+                    <input type="number" id="lg-amount" class="border border-slate-400 text-black rounded p-2 font-bold" placeholder="Amount (₹)">
+                    <button onclick="saveLedgerEntry()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded p-2">+ Save</button>
+                </div>
+                <input id="lg-note" class="w-full border border-slate-400 text-black rounded p-2 text-xs mt-2" placeholder="Mode / Remarks (e.g. UPI Ref No., Cash, Cheque No.)">
+            </div>
+            <div class="max-w-[210mm] mx-auto bg-white rounded-xl shadow-sm border border-slate-300 overflow-hidden">
+                <div class="bg-slate-100 px-4 py-2 border-b border-slate-300 font-bold text-xs text-black">Cash &amp; Bank Ledger Book</div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left text-black">
+                        <thead class="bg-slate-200 text-[10px] uppercase text-black font-bold">
+                            <tr><th class="p-2">Date</th><th class="p-2">Type</th><th class="p-2">Particulars</th><th class="p-2">Mode/Note</th><th class="p-2 text-right">Amount (₹)</th></tr>
+                        </thead>
+                        <tbody id="lg-list" class="divide-y divide-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyBes4vlae9Gi1CxCiRBFd6yiARXb6keOSs",
+            authDomain: "anand-seeds-fd22e.firebaseapp.com",
+            projectId: "anand-seeds-fd22e",
+            storageBucket: "anand-seeds-fd22e.firebasestorage.app",
+            messagingSenderId: "1071929497163",
+            appId: "1:1071929497163:web:0a122646d448b257029fce"
+        };
+
+        // Sirf yahi email IDs ERP me login kar payenge
+        const APPROVED_EMAILS = [
+            'anandseeds2009@gmail.com',
+            // Naye employee ka email neeche add karein:
+            // 'employee1@gmail.com',
+        ];
+
+        const LOCAL_KEY = 'anand_seeds_erp_v1';
+        const SIG_KEY = 'anand_seeds_auth_sig';
+        const BANK_KEY = 'anand_seeds_bank_details';
+
+        let db = null, auth = null, unsubSnapshot = null;
+        let state = { challans: [], invoices: [], purchases: [], stock: [], ledger: [] };
+        let sigTab = 'draw', uploadedSig = '', isDrawing = false, hasDrawn = false;
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            t.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 2400);
+        }
+
+        function setSync(ok, text) {
+            const b = document.getElementById('syncBadge'), d = document.getElementById('syncDot');
+            document.getElementById('syncText').textContent = text;
+            b.className = ok
+                ? 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-900 border border-emerald-300 flex items-center gap-1.5'
+                : 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-900 border border-amber-300 flex items-center gap-1.5';
+            d.className = ok ? 'w-2 h-2 rounded-full bg-emerald-600 animate-pulse' : 'w-2 h-2 rounded-full bg-amber-600';
+        }
+
+        window.saveBankDetails = () => {
+            const bank = {
+                name: document.getElementById('bank-name').value.trim(),
+                ac: document.getElementById('bank-ac').value.trim(),
+                ifsc: document.getElementById('bank-ifsc').value.trim().toUpperCase(),
+                branch: document.getElementById('bank-branch').value.trim()
+            };
+            localStorage.setItem(BANK_KEY, JSON.stringify(bank));
+        };
+        function loadBankDetails() {
+            try {
+                const b = JSON.parse(localStorage.getItem(BANK_KEY) || '{}');
+                document.getElementById('bank-name').value = b.name || '';
+                document.getElementById('bank-ac').value = b.ac || '';
+                document.getElementById('bank-ifsc').value = b.ifsc || '';
+                document.getElementById('bank-branch').value = b.branch || '';
+            } catch (e) {}
+        }
+
+        function renderSignatures() {
+            const data = localStorage.getItem(SIG_KEY) || '';
+            ['ch', 'inv'].forEach(p => {
+                const img = document.getElementById(`sigImg-${p}`);
+                const ph = document.getElementById(`sigPh-${p}`);
+                if (!img || !ph) return;
+                if (data) { img.src = data; img.classList.remove('hidden'); ph.classList.add('hidden'); }
+                else { img.src = ''; img.classList.add('hidden'); ph.classList.remove('hidden'); }
+            });
+        }
+        window.openSigModal = () => {
+            const m = document.getElementById('signatureModal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+            setSigTab('draw'); setTimeout(resizeSigCanvas, 30);
+        };
+        window.closeSigModal = () => {
+            const m = document.getElementById('signatureModal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        };
+        window.setSigTab = (t) => {
+            sigTab = t;
+            document.getElementById('sigDrawPanel').classList.toggle('hidden', t !== 'draw');
+            document.getElementById('sigUploadPanel').classList.toggle('hidden', t !== 'upload');
+            document.getElementById('sigTabDraw').className = t === 'draw' ? 'flex-1 py-2 border-b-2 border-royal text-royal' : 'flex-1 py-2 border-b-2 border-transparent text-slate-600';
+            document.getElementById('sigTabUpload').className = t === 'upload' ? 'flex-1 py-2 border-b-2 border-royal text-royal' : 'flex-1 py-2 border-b-2 border-transparent text-slate-600';
+        };
+        function resizeSigCanvas() {
+            const c = document.getElementById('sigCanvas'), rect = c.getBoundingClientRect();
+            if (!rect.width) return; c.width = rect.width; c.height = rect.height;
+        }
+        window.clearSigCanvas = () => {
+            const c = document.getElementById('sigCanvas');
+            c.getContext('2d').clearRect(0, 0, c.width, c.height); hasDrawn = false;
+        };
+        window.handleSigFile = (e) => {
+            const f = e.target.files[0]; if (!f) return;
+            const r = new FileReader();
+            r.onload = (ev) => { uploadedSig = ev.target.result; const p = document.getElementById('sigUploadPreview'); p.src = uploadedSig; p.classList.remove('hidden'); };
+            r.readAsDataURL(f);
+        };
+        window.applySignature = () => {
+            let finalUrl = '';
+            if (sigTab === 'draw') {
+                if (!hasDrawn) return showToast('Pehle signature draw karein!');
+                finalUrl = document.getElementById('sigCanvas').toDataURL('image/png');
+            } else {
+                if (!uploadedSig) return showToast('Pehle signature image chunein!');
+                finalUrl = uploadedSig;
+            }
+            localStorage.setItem(SIG_KEY, finalUrl);
+            renderSignatures(); closeSigModal(); showToast('Signature saved!');
+        };
+        window.removeSignature = () => {
+            localStorage.removeItem(SIG_KEY);
+            renderSignatures(); closeSigModal(); showToast('Signature removed.');
+        };
+        function initSigCanvas() {
+            const c = document.getElementById('sigCanvas'), ctx = c.getContext('2d');
+            const pt = (e) => { const r = c.getBoundingClientRect(); return { x: (e.touches ? e.touches[0].clientX : e.clientX) - r.left, y: (e.touches ? e.touches[0].clientY : e.clientY) - r.top }; };
+            const start = (e) => { e.preventDefault(); isDrawing = true; hasDrawn = true; const p = pt(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.strokeStyle = '#000'; };
+            const move = (e) => { if (!isDrawing) return; e.preventDefault(); const p = pt(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+            const end = () => { isDrawing = false; };
+            c.addEventListener('mousedown', start); c.addEventListener('mousemove', move); window.addEventListener('mouseup', end);
+            c.addEventListener('touchstart', start, { passive: false }); c.addEventListener('touchmove', move, { passive: false }); window.addEventListener('touchend', end);
+        }
+
+        // Approved Employees Login Only
+        window.submitAuth = async () => {
+            const email = document.getElementById('auth-email').value.trim().toLowerCase();
+            const pass = document.getElementById('auth-password').value;
+            const err = document.getElementById('authError');
+            err.classList.add('hidden');
+
+            if (!email || pass.length < 6) {
+                err.textContent = 'Sahi Email aur kam se kam 6 digit ka Password daalein.';
+                err.classList.remove('hidden');
+                return;
+            }
+            if (!APPROVED_EMAILS.includes(email)) {
+                err.textContent = 'Access Denied: Yeh Email ID approved employees list me nahi hai.';
+                err.classList.remove('hidden');
+                return;
+            }
+            try {
+                await signInWithEmailAndPassword(auth, email, pass);
+                showToast('Login successful!');
+            } catch (e) {
+                err.textContent = 'Galat Email ya Password. Kripya dubara koshish karein.';
+                err.classList.remove('hidden');
+            }
+        };
+        window.logoutUser = async () => { if (auth) await signOut(auth); showToast('Logged out.'); };
+
+        // Download Complete ERP Backup (JSON)
+        window.downloadBackup = () => {
+            try {
+                const backupData = {
+                    app: 'M/S ANAND SEEDS ERP',
+                    exportedAt: new Date().toISOString(),
+                    state: state,
+                    bankDetails: JSON.parse(localStorage.getItem(BANK_KEY) || '{}'),
+                    signature: localStorage.getItem(SIG_KEY) || ''
+                };
+                const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                const dateStr = new Date().toISOString().split('T')[0];
+                a.href = url;
+                a.download = `anand-seeds-erp-backup-${dateStr}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('Backup file downloaded!');
+            } catch (e) {
+                showToast('Backup download karne me dikkat aayi.');
+            }
+        };
+
+        // Restore ERP Backup (JSON)
+        window.restoreBackup = async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (ev) => {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    const restoredState = parsed.state ? parsed.state : parsed;
+                    if (!restoredState || (!Array.isArray(restoredState.challans) && !Array.isArray(restoredState.invoices))) {
+                        showToast('Galat backup file! Sahi .json file chunein.');
+                        return;
+                    }
+                    state = {
+                        challans: restoredState.challans || [],
+                        invoices: restoredState.invoices || [],
+                        purchases: restoredState.purchases || [],
+                        stock: restoredState.stock || [],
+                        ledger: restoredState.ledger || []
+                    };
+                    if (parsed.bankDetails) {
+                        localStorage.setItem(BANK_KEY, JSON.stringify(parsed.bankDetails));
+                        loadBankDetails();
+                    }
+                    if (parsed.signature) {
+                        localStorage.setItem(SIG_KEY, parsed.signature);
+                        renderSignatures();
+                    }
+                    await persistState();
+                    renderAll();
+                    showToast('Backup restored & Cloud synced!');
+                } catch (err) {
+                    showToast('File read nahi ho payi. Valid JSON chunein.');
+                } finally {
+                    e.target.value = '';
+                }
+            };
+            reader.readAsText(file);
+        };
+
+        async function persistState() {
+            localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+            if (db) {
+                try { await setDoc(doc(db, 'anand_erp', 'main_store'), state); setSync(true, 'Cloud Sync Active'); }
+                catch (e) { setSync(false, 'Local Backup Mode'); }
+            }
+        }
+        function startFirestoreSync() {
+            if (unsubSnapshot) unsubSnapshot();
+            try { const r = localStorage.getItem(LOCAL_KEY); if (r) state = JSON.parse(r); } catch (e) {}
+            renderAll();
+            try {
+                unsubSnapshot = onSnapshot(doc(db, 'anand_erp', 'main_store'), (snap) => {
+                    if (snap.exists()) { state = { challans: [], invoices: [], purchases: [], stock: [], ledger: [], ...snap.data() }; localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); renderAll(); }
+                    setSync(true, 'Cloud Sync Active');
+                }, () => setSync(false, 'Offline Local Mode'));
+            } catch (e) { setSync(false, 'Offline Local Mode'); }
+        }
+        function initFirebase() {
+            try {
+                const app = initializeApp(FIREBASE_CONFIG);
+                db = getFirestore(app); auth = getAuth(app);
+                onAuthStateChanged(auth, async (user) => {
+                    if (user && APPROVED_EMAILS.includes(user.email.toLowerCase())) {
+                        document.getElementById('authScreen').classList.add('hidden');
+                        document.getElementById('appContainer').classList.remove('hidden');
+                        document.getElementById('userEmailLabel').textContent = user.displayName ? `${user.displayName} (${user.email})` : user.email;
+                        startFirestoreSync();
+                    } else {
+                        if (user) await signOut(auth);
+                        document.getElementById('authScreen').classList.remove('hidden');
+                        document.getElementById('appContainer').classList.add('hidden');
+                        if (unsubSnapshot) { unsubSnapshot(); unsubSnapshot = null; }
+                    }
+                });
+            } catch (e) {}
+        }
+
+        window.switchTab = (name) => {
+            document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById('tab-' + name).classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => b.className = 'tab-btn tab-inactive');
+            document.getElementById('btn-' + name).className = 'tab-btn tab-active';
+        };
+
+        window.addDocRow = (prefix, item = { desc: '', qty: '', rate: '', gst: '0' }) => {
+            const tb = document.getElementById(prefix + '-items'), sr = tb.children.length + 1;
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-blue-50/30 transition-colors';
+            tr.innerHTML = `
+                <td class="py-1 px-1 text-center font-bold text-black bg-slate-50/60">${sr}</td>
+                <td class="p-0"><input list="stockDatalist" onchange="autoFillRow(this,'${prefix}')" class="table-input r-desc" value="${item.desc || ''}" placeholder="Item name"></td>
+                <td class="p-0"><input type="number" oninput="calcDoc('${prefix}')" class="table-input text-center r-qty" value="${item.qty ?? ''}" placeholder="0"></td>
+                <td class="p-0"><input type="number" oninput="calcDoc('${prefix}')" class="table-input text-right r-rate" value="${item.rate ?? ''}" placeholder="0.00"></td>
+                <td class="p-0">
+                    <select onchange="calcDoc('${prefix}')" class="table-input text-center r-gst font-semibold text-black cursor-pointer">
+                        <option value="0" ${item.gst==0?'selected':''}>0%</option>
+                        <option value="5" ${item.gst==5?'selected':''}>5%</option>
+                        <option value="12" ${item.gst==12?'selected':''}>12%</option>
+                        <option value="18" ${item.gst==18?'selected':''}>18%</option>
+                        <option value="28" ${item.gst==28?'selected':''}>28%</option>
+                    </select>
+                </td>
+                <td class="py-1 px-2 text-right font-bold text-black r-amt bg-slate-50/40">0.00</td>
+                <td class="no-print text-center"><button onclick="this.closest('tr').remove();renumberRows('${prefix}');calcDoc('${prefix}')" class="text-red-600 hover:text-red-800 font-bold px-1">&times;</button></td>
+            `;
+            tb.appendChild(tr); calcDoc(prefix);
+        };
+
+        window.renumberRows = (prefix) => {
+            document.querySelectorAll(`#${prefix}-items tr`).forEach((tr, i) => {
+                tr.children[0].textContent = i + 1;
+            });
+        };
+
+        window.autoFillRow = (input, prefix) => {
+            const match = state.stock.find(s => s.name.toLowerCase() === input.value.trim().toLowerCase());
+            if (match) { input.closest('tr').querySelector('.r-rate').value = match.rate || 0; calcDoc(prefix); }
+        };
+
+        window.calcDoc = (prefix) => {
+            let sub = 0, gstTotal = 0;
+            document.querySelectorAll(`#${prefix}-items tr`).forEach(tr => {
+                const q = parseFloat(tr.querySelector('.r-qty').value) || 0;
+                const r = parseFloat(tr.querySelector('.r-rate').value) || 0;
+                const g = parseFloat(tr.querySelector('.r-gst').value) || 0;
+                const taxable = q * r;
+                tr.querySelector('.r-amt').textContent = taxable > 0 ? taxable.toFixed(2) : '';
+                sub += taxable;
+                gstTotal += taxable * (g / 100);
+            });
+            const fmt = (n) => n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const gstTypeEl = document.getElementById(prefix + '-gst-type');
+            const isIgst = gstTypeEl && gstTypeEl.value === 'igst';
+
+            if (document.getElementById(prefix + '-sub')) document.getElementById(prefix + '-sub').textContent = fmt(sub);
+            if (isIgst) {
+                if (document.getElementById(prefix + '-cgst')) document.getElementById(prefix + '-cgst').textContent = '0.00';
+                if (document.getElementById(prefix + '-sgst')) document.getElementById(prefix + '-sgst').textContent = '0.00';
+                if (document.getElementById(prefix + '-igst')) document.getElementById(prefix + '-igst').textContent = fmt(gstTotal);
+                if (document.getElementById(prefix + '-row-cgst')) document.getElementById(prefix + '-row-cgst').classList.add('hidden');
+                if (document.getElementById(prefix + '-row-sgst')) document.getElementById(prefix + '-row-sgst').classList.add('hidden');
+                if (document.getElementById(prefix + '-row-igst')) document.getElementById(prefix + '-row-igst').classList.remove('hidden');
+            } else {
+                if (document.getElementById(prefix + '-cgst')) document.getElementById(prefix + '-cgst').textContent = fmt(gstTotal / 2);
+                if (document.getElementById(prefix + '-sgst')) document.getElementById(prefix + '-sgst').textContent = fmt(gstTotal / 2);
+                if (document.getElementById(prefix + '-igst')) document.getElementById(prefix + '-igst').textContent = '0.00';
+                if (document.getElementById(prefix + '-row-cgst')) document.getElementById(prefix + '-row-cgst').classList.remove('hidden');
+                if (document.getElementById(prefix + '-row-sgst')) document.getElementById(prefix + '-row-sgst').classList.remove('hidden');
+                if (document.getElementById(prefix + '-row-igst')) document.getElementById(prefix + '-row-igst').classList.add('hidden');
+            }
+            const grand = sub + gstTotal;
+            document.getElementById(prefix + '-total').textContent = fmt(grand);
+            return grand;
+        };
+
+        function readItems(prefix) {
+            const arr = [];
+            document.querySelectorAll(`#${prefix}-items tr`).forEach(tr => {
+                const desc = tr.querySelector('.r-desc').value.trim();
+                const qty = parseFloat(tr.querySelector('.r-qty').value) || 0;
+                const rate = parseFloat(tr.querySelector('.r-rate').value) || 0;
+                const gst = parseFloat(tr.querySelector('.r-gst').value) || 0;
+                if (desc && qty > 0) arr.push({ desc, qty, rate, gst });
+            });
+            return arr;
+        }
+
+        window.saveChallan = async () => {
+            const items = readItems('ch'); if (!items.length) return showToast('Kam se kam 1 item add karein!');
+            const rec = { no: document.getElementById('ch-no').value.trim(), date: document.getElementById('ch-date').value, customer: document.getElementById('ch-customer').value.trim() || 'Walk-in', phone: document.getElementById('ch-phone').value.trim(), address: document.getElementById('ch-address').value.trim(), vehicle: document.getElementById('ch-vehicle').value.trim(), items, total: calcDoc('ch') };
+            state.challans.unshift(rec);
+            items.forEach(it => { const s = state.stock.find(x => x.name.toLowerCase() === it.desc.toLowerCase()); if (s) s.qty = Math.max(0, (parseFloat(s.qty) || 0) - it.qty); });
+            await persistState(); renderAll(); showToast(`Challan ${rec.no} saved & Stock (-) updated!`); resetChallan();
+        };
+        window.resetChallan = () => {
+            document.getElementById('ch-no').value = 'AS-' + String(state.challans.length + 1).padStart(4, '0');
+            ['ch-customer','ch-phone','ch-address','ch-vehicle'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('ch-items').innerHTML = ''; for (let i = 0; i < 6; i++) addDocRow('ch');
+        };
+        window.convertToBill = (idx) => {
+            const c = state.challans[idx]; if (!c) return;
+            switchTab('invoice');
+            document.getElementById('inv-customer').value = c.customer || '';
+            document.getElementById('inv-phone').value = c.phone || '';
+            document.getElementById('inv-address').value = c.address || '';
+            document.getElementById('inv-items').innerHTML = '';
+            c.items.forEach(it => addDocRow('inv', it));
+            showToast('Challan converted to Tax Invoice!');
+        };
+        window.saveInvoice = async () => {
+            const items = readItems('inv'); if (!items.length) return showToast('Kam se kam 1 item add karein!');
+            saveBankDetails();
+            const rec = { no: document.getElementById('inv-no').value.trim(), date: document.getElementById('inv-date').value, customer: document.getElementById('inv-customer').value.trim() || 'Walk-in', gstin: document.getElementById('inv-gstin').value.trim(), address: document.getElementById('inv-address').value.trim(), phone: document.getElementById('inv-phone').value.trim(), status: document.getElementById('inv-status').value, items, total: calcDoc('inv') };
+            state.invoices.unshift(rec); await persistState(); renderAll(); showToast(`Invoice ${rec.no} saved!`); resetInvoice();
+        };
+        window.resetInvoice = () => {
+            document.getElementById('inv-no').value = 'INV-' + String(state.invoices.length + 1).padStart(4, '0');
+            ['inv-customer','inv-gstin','inv-address','inv-phone'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('inv-items').innerHTML = ''; for (let i = 0; i < 5; i++) addDocRow('inv');
+        };
+        window.savePurchase = async () => {
+            const items = readItems('pur'); if (!items.length) return showToast('Kam se kam 1 item add karein!');
+            const rec = {
+                no: document.getElementById('pur-no').value.trim(),
+                date: document.getElementById('pur-date').value,
+                supplier: document.getElementById('pur-supplier').value.trim() || 'Supplier',
+                address: document.getElementById('pur-address').value.trim(),
+                phone: document.getElementById('pur-phone').value.trim(),
+                gstType: document.getElementById('pur-gst-type').value,
+                items, total: calcDoc('pur')
+            };
+            state.purchases.unshift(rec);
+            items.forEach(it => { const s = state.stock.find(x => x.name.toLowerCase() === it.desc.toLowerCase()); if (s) s.qty = (parseFloat(s.qty) || 0) + it.qty; else state.stock.push({ name: it.desc, hsn: '', qty: it.qty, rate: it.rate }); });
+            await persistState(); renderAll(); showToast(`Purchase ${rec.no} saved & Stock (+) added!`);
+            document.getElementById('pur-no').value = 'PUR-' + String(state.purchases.length + 1).padStart(4, '0');
+            ['pur-supplier','pur-address','pur-phone'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('pur-items').innerHTML = ''; addDocRow('pur'); addDocRow('pur');
+        };
+        window.addStockItem = async () => {
+            const name = document.getElementById('st-name').value.trim(); if (!name) return showToast('Item name daalein!');
+            const hsn = document.getElementById('st-hsn').value.trim(), qty = parseFloat(document.getElementById('st-qty').value) || 0, rate = parseFloat(document.getElementById('st-rate').value) || 0;
+            const ex = state.stock.find(x => x.name.toLowerCase() === name.toLowerCase());
+            if (ex) { ex.hsn = hsn; ex.qty = qty; ex.rate = rate; } else state.stock.push({ name, hsn, qty, rate });
+            await persistState(); renderAll(); ['st-name','st-hsn','st-qty','st-rate'].forEach(id => document.getElementById(id).value = ''); showToast('Stock saved!');
+        };
+        window.deleteStock = async (idx) => { state.stock.splice(idx, 1); await persistState(); renderAll(); };
+        window.saveLedgerEntry = async () => {
+            const party = document.getElementById('lg-party').value.trim(), amount = parseFloat(document.getElementById('lg-amount').value) || 0;
+            if (!party || amount <= 0) return showToast('Party aur valid Amount daalein!');
+            state.ledger.unshift({ date: document.getElementById('lg-date').value, type: document.getElementById('lg-type').value, party, amount, note: document.getElementById('lg-note').value.trim() });
+            await persistState(); renderAll(); ['lg-party','lg-amount','lg-note'].forEach(id => document.getElementById(id).value = ''); showToast('Ledger saved!');
+        };
+
+        window.renderAll = () => {
+            document.getElementById('stockDatalist').innerHTML = state.stock.map(s => `<option value="${s.name}">`).join('');
+            document.getElementById('ch-list').innerHTML = state.challans.map((c, i) => `<tr><td class="p-2 font-bold text-royal">${c.no}</td><td class="p-2">${c.date}</td><td class="p-2 font-semibold">${c.customer}</td><td class="p-2 text-right font-bold">₹ ${Number(c.total).toFixed(2)}</td><td class="p-2 text-center"><button onclick="convertToBill(${i})" class="bg-blue-50 text-royal px-2 py-0.5 rounded font-bold border border-blue-300">Convert to Bill</button></td></tr>`).join('') || '<tr><td colspan="5" class="p-4 text-center text-black">No challans yet</td></tr>';
+            document.getElementById('inv-list').innerHTML = state.invoices.map(c => `<tr><td class="p-2 font-bold text-royal">${c.no}</td><td class="p-2">${c.date}</td><td class="p-2"><div class="font-bold text-black">${c.customer}</div><div class="text-[10px] text-black">${c.address || ''} ${c.phone ? '(' + c.phone + ')' : ''}</div></td><td class="p-2"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${c.status==='Paid'?'bg-emerald-100 text-emerald-900':'bg-amber-100 text-amber-900'}">${c.status}</span></td><td class="p-2 text-right font-bold">₹ ${Number(c.total).toFixed(2)}</td></tr>`).join('') || '<tr><td colspan="5" class="p-4 text-center text-black">No invoices yet</td></tr>';
+            document.getElementById('pur-list').innerHTML = state.purchases.map(p => `<tr><td class="p-2 font-bold text-purple-900">${p.no}</td><td class="p-2">${p.date}</td><td class="p-2"><div class="font-bold text-black">${p.supplier}</div><div class="text-[10px] text-black">${p.address || ''} ${p.phone ? '(' + p.phone + ')' : ''}</div></td><td class="p-2"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${p.gstType==='igst'?'bg-purple-100 text-purple-900':'bg-blue-100 text-blue-900'}">${p.gstType==='igst'?'IGST':'CGST+SGST'}</span></td><td class="p-2 text-right font-bold">₹ ${Number(p.total).toFixed(2)}</td></tr>`).join('') || '<tr><td colspan="5" class="p-4 text-center text-black">No purchases yet</td></tr>';
+            const q = (document.getElementById('st-search').value || '').toLowerCase();
+            document.getElementById('st-list').innerHTML = state.stock.filter(s => s.name.toLowerCase().includes(q)).map((s, i) => `<tr><td class="p-2.5 font-bold text-black">${s.name}</td><td class="p-2.5">${s.hsn || '-'}</td><td class="p-2.5 text-right font-semibold">₹ ${Number(s.rate || 0).toFixed(2)}</td><td class="p-2.5 text-center font-bold">${s.qty}</td><td class="p-2.5 text-center">${s.qty <= 5 ? '<span class="bg-red-100 text-red-800 px-2 py-0.5 rounded-full text-[10px] font-bold">Low Stock</span>' : '<span class="bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-full text-[10px] font-bold">In Stock</span>'}</td><td class="p-2.5 text-center"><button onclick="deleteStock(${i})" class="text-red-700 font-bold">Delete</button></td></tr>`).join('') || '<tr><td colspan="6" class="p-4 text-center text-black">No stock items added</td></tr>';
+            let tin = 0, tout = 0; state.ledger.forEach(l => { if (l.type === 'Receipt') tin += l.amount; else tout += l.amount; });
+            document.getElementById('led-in').textContent = '₹ ' + tin.toLocaleString('en-IN', { minimumFractionDigits: 2 });
+            document.getElementById('led-out').textContent = '₹ ' + tout.toLocaleString('en-IN', { minimumFractionDigits: 2 });
+            document.getElementById('led-bal').textContent = '₹ ' + (tin - tout).toLocaleString('en-IN', { minimumFractionDigits: 2 });
+            document.getElementById('lg-list').innerHTML = state.ledger.map(l => `<tr><td class="p-2">${l.date}</td><td class="p-2 font-bold ${l.type==='Receipt'?'text-emerald-700':'text-red-700'}">${l.type}</td><td class="p-2 font-bold text-black">${l.party}</td><td class="p-2">${l.note || '-'}</td><td class="p-2 text-right font-bold">₹ ${Number(l.amount).toFixed(2)}</td></tr>`).join('') || '<tr><td colspan="5" class="p-4 text-center text-black">No ledger entries yet</td></tr>';
+        };
+
+        const today = new Date().toISOString().split('T')[0];
+        ['ch-date','inv-date','pur-date','lg-date'].forEach(id => document.getElementById(id).value = today);
+        initSigCanvas(); loadBankDetails(); renderSignatures(); resetChallan(); resetInvoice(); addDocRow('pur'); addDocRow('pur'); initFirebase();
+    </script>
+</body>
+</html>
